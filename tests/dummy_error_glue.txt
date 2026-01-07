@@ -1,0 +1,10 @@
+
+2025-12-15 04:12:22,456 ERROR [Driver] py4j.protocol.Py4JJavaError: An error occurred while calling o123.save.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 1 in stage 45.0 failed 4 times, most recent failure: Lost task 1.3 in stage 45.0
+Caused by: java.io.FileNotFoundException: Path does not exist: s3://my-ingest-bucket/data/input/date=2025-12-12/
+       at org.apache.hadoop.fs.s3a.S3AFileSystem.getFileStatus(S3AFileSystem.java:1234)
+    ...
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/opt/amazon/spark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 734, in csv
+pyspark.sql.utils.AnalysisException: Path does not exist: s3://my-ingest-bucket/data/input/date=2025-12-12/
